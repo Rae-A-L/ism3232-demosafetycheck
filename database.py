@@ -130,3 +130,25 @@ def all_troubleshooting_guides(db_file):
         ORDER BY guide_id
         """,
     )
+
+
+def department_report(db_file):
+    """Return how many issue types each department handles."""
+    sql = "SELECT department_name, COUNT(*) AS issues FROM departments GROUP BY department_name ORDER BY department_name"
+    return query_all(db_file, sql)
+
+
+def update_troubleshooting_question(db_file, issue_type, question):
+    """Update the troubleshooting question for an issue type."""
+
+    change(
+        db_file,
+        "UPDATE troubleshooting_guides SET question = ? WHERE issue_type = ?",
+        (question, issue_type),
+    )
+
+
+def issue_type(db_file):
+    """Return all issue types."""
+    rows = query_all(db_file, "SELECT issue_type FROM departments ORDER BY issue_type")
+    return [row["issue_type"] for row in rows]

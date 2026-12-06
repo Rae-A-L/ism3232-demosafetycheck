@@ -1,5 +1,5 @@
 import database
-from agent import SupportChatbot
+from agent import ITSupportbot
 from fake_model import FakeModel
 from tools import ITools
 
@@ -15,7 +15,7 @@ def make_bot(tmp_path, model):
     """Build a chatbot over a fresh database with the sample rows."""
     db_file = tmp_path / "test.db"
     database.create_tables(db_file)
-    return SupportChatbot(
+    return ITSupportbot(
         "TechBot",
         "Be helpful.",
         ITools(db_file),

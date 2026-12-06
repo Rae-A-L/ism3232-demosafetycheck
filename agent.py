@@ -5,7 +5,7 @@ HANDOFF_WORDS = ["account locked", "password reset"]
 MAX_TOOL_ROUNDS = 3
 
 
-class SupportChatbot:
+class ITSupportbot:
     """A support chatbot. The model decides. The toolbox checks every tool request."""
 
     def __init__(self, name, instructions, tools, model):

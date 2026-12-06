@@ -68,3 +68,40 @@ def test_reject_request_changes_status(tmp_path):
 
     request = database.find_request(db_file, 1)
     assert request["status"] == "rejected"
+
+
+def test_department_report_counts_issue_types(tmp_path):
+    db_file = make_db(tmp_path)
+
+    report = database.department_report(db_file)
+
+    assert report == [
+        {"department_name": "Desktop Support", "issues": 2},
+        {"department_name": "Networking", "issues": 2},
+        {"department_name": "Service Desk", "issues": 1},
+    ]
+
+
+def test_update_troubleshooting_question(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.update_troubleshooting_question(
+        db_file, "VPN Issues", "Is the VPN service currently running in the taskbar?"
+    )
+
+    guide = database.find_troubleshooting_guide(db_file, "VPN Issues")
+    assert guide["question"] == "Is the VPN service currently running in the taskbar?"
+
+
+def test_update_troubleshooting_question_leaves_other_rows_alone(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.update_troubleshooting_question(
+        db_file, "VPN Issues", "Is the VPN service currently running in the taskbar?"
+    )
+
+    guide = database.find_troubleshooting_guide(
+        db_file,
+        "Password Reset",
+    )
+    assert guide["question"] == "Has the user verified their identity?"
