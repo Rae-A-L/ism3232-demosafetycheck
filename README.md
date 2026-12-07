@@ -1,6 +1,7 @@
 # Tech Solutions IT Support Agent
 
-[![Demo video]:
+[![Demo video](https://img.youtube.com/vi/j2hs6qsRWQI/0.jpg)](https://www.youtube.com/watch?v=j2hs6qsRWQI)
+
 
 ## What it does
 TechBot helps Service Desk employees figure out with IT department should handle issues they recieve. The chatbot can find the designated department for a problem, provide troubleshooting questions, file department assignment requests, and check the status of assignment requests. Assignment requests must be approved by an IT staff before it being approved. Password-related requests are handed off to a person.
