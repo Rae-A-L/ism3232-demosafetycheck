@@ -46,7 +46,7 @@ class ITools:
 
         if guide is None:
             return "That issue type was not found."
-        return guide["guestion"]
+        return guide["question"]
 
     def request_assignment(self, issue_type, recommended_department):
         """Request assignment of an issue to a department.

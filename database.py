@@ -152,3 +152,16 @@ def issue_type(db_file):
     """Return all issue types."""
     rows = query_all(db_file, "SELECT issue_type FROM departments ORDER BY issue_type")
     return [row["issue_type"] for row in rows]
+
+
+def reset_database(db_file):
+    """Delete all tables then recreate them"""
+
+    conn = sqlite3.connect(db_file)
+
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS troubleshooting_guides")
+    conn.execute("DROP TABLE IF EXISTS departments")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
